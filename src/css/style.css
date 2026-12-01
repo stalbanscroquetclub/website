@@ -38,7 +38,7 @@ h3 { font-size: 1.2rem; margin: 1.5rem 0 .4rem; }
   background: linear-gradient(90deg, var(--blue) 0 25%, var(--red) 25% 50%, var(--black) 50% 75%, var(--yellow) 75%);
 }
 .header-inner { display: flex; align-items: center; gap: 1.5rem; padding: .9rem 0; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: .8rem; color: #fff; text-decoration: none; margin-right: auto; }
+.brand, .brand:hover { display: flex; align-items: center; gap: .8rem; color: #fff; text-decoration: none; margin-right: auto; }
 .brand-mark { display: grid; grid-template-columns: repeat(2, 12px); gap: 3px; }
 .brand-mark i { width: 12px; height: 12px; border-radius: 50%; }
 .brand-mark i:nth-child(1) { background: var(--blue); } .brand-mark i:nth-child(2) { background: var(--red); }
@@ -57,13 +57,13 @@ h3 { font-size: 1.2rem; margin: 1.5rem 0 .4rem; }
 }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; min-height: 360px; display: grid; align-items: end; color: #fff; overflow: hidden;
+.hero { position: relative; min-height: clamp(190px, 24vw, 260px); display: grid; align-items: end; color: #fff; overflow: hidden;
   /* mown-lawn stripes, shown if the photo is missing or still loading */
   background: repeating-linear-gradient(90deg, #2f6b52 0 70px, #3a7a5e 70px 140px); }
 .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #0d2219e0, #0d221930 70%); z-index: 1; }
-.hero-text { position: relative; z-index: 2; padding: 3rem 0 2.2rem; }
-.hero h1 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.hero-text { position: relative; z-index: 2; padding: 1.6rem 0 1.4rem; }
+.hero h1 { color: #fff; font-size: clamp(1.9rem, 4vw, 2.8rem); }
 .hero p { max-width: 36rem; font-size: 1.1rem; margin: .3rem 0; }
 .hero-actions { margin-top: 1rem !important; display: flex; gap: .6rem; flex-wrap: wrap; }
 .btn { display: inline-block; background: var(--yellow); color: #1c1c1c; font-weight: 600; text-decoration: none; padding: .6rem 1.1rem; border-radius: 999px; }
@@ -141,3 +141,59 @@ ul.plain { list-style: none; padding: 0; }
 .footer-inner { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; padding: 1.5rem 0; }
 .footer-links { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.2rem; flex-wrap: wrap; }
 .site-footer a { color: #fff; }
+
+/* ---------- Club tournaments: blocks and knockouts ---------- */
+.narrow-col { max-width: 780px; }
+.comp { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--lawn); }
+.comp h2 { margin-top: 0; }
+.comp-format { font-family: var(--sans); font-size: .95rem; font-weight: 400; color: var(--muted); margin-left: .4rem; }
+.comp-meta { display: flex; gap: 1rem; flex-wrap: wrap; color: var(--muted); margin: .2rem 0 .8rem; }
+.winner-tag { background: var(--yellow); color: #1c1c1c; font-weight: 700; padding: .1rem .6rem; border-radius: 999px; }
+.comp h3 { font-size: 1.1rem; margin: 1.4rem 0 .5rem; }
+
+/* Block = results grid. Colour follows the croquet ball colours if set. */
+.block { --tint: var(--lawn-tint); --edge: var(--lawn); }
+.block-blue   { --tint: #e3ecf8; --edge: var(--blue); }
+.block-red    { --tint: #f8e4e1; --edge: var(--red); }
+.block-black  { --tint: #e8e8e8; --edge: #333; }
+.block-yellow { --tint: #fbf1d0; --edge: #b8901a; }
+.block h3 { border-left: 6px solid var(--edge); padding-left: .55rem; }
+.block-grid { width: auto; background: #fff; border: 1px solid var(--line); font-size: .9rem; }
+.block-grid th, .block-grid td { padding: .3rem .5rem; }
+.block-grid thead th { background: var(--tint); color: var(--ink); text-align: center; white-space: nowrap; }
+.block-grid th.name, .block-grid thead th.name { text-align: left; white-space: nowrap; font-weight: 600; }
+.block-grid td.vs { text-align: center; white-space: nowrap; min-width: 2.8rem; font-variant-numeric: tabular-nums; }
+.block-grid td.vs.w { background: #e6f3e9; color: #1d5c32; font-weight: 600; }
+.block-grid td.vs.l { color: #8a2a1e; }
+.block-grid td.self { background: repeating-linear-gradient(45deg, #eee 0 6px, #e2e2e2 6px 12px); }
+.block-grid .num, .block-grid .pos { text-align: center; font-variant-numeric: tabular-nums; }
+.block-grid td.pos { font-weight: 700; color: var(--lawn); }
+.block-grid tbody tr:first-child td.pos { color: #1c1c1c; }
+.block-note { font-size: .85rem; color: var(--muted); margin: .4rem 0 0; }
+
+/* Knockout bracket: a grid where each round's matches sit between the two they come from */
+.ko-scroll { overflow-x: auto; padding-bottom: .5rem; }
+.bracket {
+  display: grid; min-width: max-content;
+  grid-template-rows: auto repeat(calc(var(--rows) - 1), 23px);
+  justify-content: start;
+}
+/* connector columns are the even ones and much narrower */
+.bracket > .conn { width: 22px; }
+.bracket { grid-template-columns: repeat(var(--cols), auto); }
+.rd-label { font-size: .78rem; font-weight: 600; color: var(--muted); padding: 0 0 .4rem; text-align: center; }
+.m { align-self: center; width: 158px; background: #fff; border: 1px solid #c9d3cc; border-radius: 6px; overflow: hidden; font-size: .84rem; box-shadow: 0 1px 0 #0000000d; }
+.slot { padding: .08rem .45rem; min-height: 1.3rem; line-height: 1.3rem; display: flex; justify-content: space-between; gap: .4rem; white-space: nowrap; }
+.slot + .slot { border-top: 1px solid #e3e8e4; }
+.slot.won { font-weight: 700; background: #eef6f0; }
+.slot.lost { color: var(--muted); }
+.slot.tbd { font-style: italic; color: var(--muted); }
+.sc { font-weight: 600; color: var(--lawn-2); font-variant-numeric: tabular-nums; }
+.conn { position: relative; }
+.conn::before { content: ""; position: absolute; left: 0; width: 50%; top: 25%; bottom: 25%;
+  border: 2px solid #b5c2b9; border-left: none; border-radius: 0 4px 4px 0; }
+.conn::after { content: ""; position: absolute; left: 50%; right: 0; top: 50%; border-top: 2px solid #b5c2b9; }
+.conn.top-only::before { bottom: 50%; border-bottom: none; border-radius: 0 4px 0 0; }
+.conn.bottom-only::before { top: 50%; border-top: none; border-radius: 0 0 4px 0; }
+.final-box { margin-top: 1rem; }
+.final-box .m { width: 220px; }

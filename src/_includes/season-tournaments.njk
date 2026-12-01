@@ -1,10 +1,49 @@
 {# Club tournaments for one season. Expects "s". #}
 {%- from "macros.njk" import seasonNav -%}
 {%- set yr = s.data.year -%}
-<div class="wrap narrow page">
-  <p class="eyebrow">Club tournaments</p>
-  <h1>{{ yr }} season</h1>
-  <div class="prose">{{ s.data.tournaments | md | safe }}</div>
-  <p><a href="/club-winners/">Past winners of the club tournaments</a></p>
-  {{ seasonNav(collections.seasons, yr, "/tournaments/") }}
+<div class="wrap page tournaments">
+  <div class="narrow-col">
+    <p class="eyebrow">Club tournaments</p>
+    <h1>{{ yr }} season</h1>
+    <div class="prose">{{ s.data.tournaments | md | safe }}</div>
+  </div>
+
+  {% for c in s.data.competitions %}
+  {% set v = c | competition %}
+  <section class="comp" id="{{ c.name | slug2 }}">
+    <div class="narrow-col">
+      <h2>{{ c.name }}{% if c.format %} <span class="comp-format">{{ c.format }}</span>{% endif %}</h2>
+      {% if c.holder or v.winner %}
+      <p class="comp-meta">
+        {% if v.winner %}<span class="winner-tag">Winner: {{ v.winner }}</span>{% endif %}
+        {% if c.holder %}<span>Holder: {{ c.holder }}</span>{% endif %}
+      </p>
+      {% endif %}
+      {% if c.description %}<div class="prose">{{ c.description | md | safe }}</div>{% endif %}
+    </div>
+
+    {% for b in v.blocks %}{% include "block.njk" %}{% endfor %}
+
+    {% for k in v.knockouts %}{% include "bracket.njk" %}{% endfor %}
+
+    {% if v.final %}
+    <div class="final-box">
+      <h3>Final</h3>
+      {% if v.final.walkover %}
+        <p><strong>{{ v.final.a }}</strong> won both halves, so no final was needed.</p>
+      {% else %}
+      <div class="m m-final">
+        <div class="slot{% if v.final.winner == 'a' %} won{% endif %}{% if not v.final.a %} tbd{% endif %}">{{ v.final.a or "Top half winner" }}{% if v.final.winner == 'a' %} <span class="sc">{{ v.final.score }}</span>{% endif %}</div>
+        <div class="slot{% if v.final.winner == 'b' %} won{% endif %}{% if not v.final.b %} tbd{% endif %}">{{ v.final.b or "Bottom half winner" }}{% if v.final.winner == 'b' %} <span class="sc">{{ v.final.score }}</span>{% endif %}</div>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  <div class="narrow-col">
+    <p><a href="/club-winners/">Past winners of the club tournaments</a></p>
+    {{ seasonNav(collections.seasons, yr, "/tournaments/") }}
+  </div>
 </div>

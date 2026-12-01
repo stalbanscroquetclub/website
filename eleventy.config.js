@@ -1,5 +1,6 @@
 import { load as yamlLoad } from "js-yaml";
 import markdownIt from "markdown-it";
+import { computeCompetition } from "./lib/tournaments.js";
 
 const md = markdownIt({ html: true, linkify: true, typographer: true });
 
@@ -80,6 +81,9 @@ export default function (eleventyConfig) {
     }
     return groups;
   });
+
+  // Block tables and knockout brackets for a club competition
+  eleventyConfig.addFilter("competition", (comp) => computeCompetition(comp));
 
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("where", (arr, key, val) => (arr || []).filter((x) => x.data[key] == val));

@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+title: News
+permalink: /news/
+---
+{% set g = collections.newsByYear[0] %}
+<div class="wrap narrow page">
+  <h1>News</h1>
+  {% for n in g.items %}{% include "news-item.njk" %}{% endfor %}
+  <nav class="season-nav" aria-label="Older news"><span>Older news:</span>
+  {% for y in collections.newsByYear %}{% if not loop.first %}<a href="/news/{{ y.year }}/">{{ y.year }}</a>{% endif %}{% endfor %}
+  <a href="/archive/">Older…</a></nav>
+</div>

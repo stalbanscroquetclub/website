@@ -1,0 +1,26 @@
+{# A knockout bracket. Expects "k" (computed by the "competition" filter). #}
+<div class="ko">
+  {% if k.name %}<h3>{{ k.name }}</h3>{% endif %}
+  <div class="ko-scroll">
+    <div class="bracket" style="--cols: {{ k.columns }}; --rows: {{ k.rows }};">
+      {% for rd in k.rounds %}
+        <div class="rd-label" style="grid-column: {{ rd.col }}; grid-row: 1;">{{ rd.label }}</div>
+        {% for m in rd.matches %}
+          {% if rd.col > 1 and (m.linkTop or m.linkBottom) %}
+          <div class="conn{% if m.linkTop and not m.linkBottom %} top-only{% elif m.linkBottom and not m.linkTop %} bottom-only{% endif %}" style="grid-column: {{ rd.col - 1 }}; grid-row: {{ m.row }} / span {{ m.span }};"></div>
+          {% endif %}
+          {% if not m.hidden %}
+          <div class="m" style="grid-column: {{ rd.col }}; grid-row: {{ m.row }} / span {{ m.span }};">
+            {% for side in ['a', 'b'] %}{% set p = m[side] %}
+            <div class="slot{% if m.winner == side %} won{% elif m.winner %} lost{% endif %}{% if p.placeholder or p.tbd %} tbd{% endif %}">
+              {{ p.name if p.name else "" }}{% if m.winner == side %} <span class="sc">{{ m.score }}</span>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+  {% if k.champion and k.name %}<p class="block-note">{{ k.name }} winner: <strong>{{ k.champion }}</strong></p>{% endif %}
+</div>

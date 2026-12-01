@@ -1,0 +1,25 @@
+{# An all-play-all block. Expects "b" (computed by the "competition" filter). #}
+<div class="block{% if b.colour %} block-{{ b.colour | lower }}{% endif %}">
+  {% if b.name %}<h3>{{ b.name }} block</h3>{% endif %}
+  <div class="table-wrap">
+    <table class="block-grid">
+      <thead>
+        <tr><th class="pos">Pos</th><th class="name">Player</th>
+          {% for h in b.headers %}<th class="vs">{{ h }}</th>{% endfor %}
+          <th class="num">Won</th><th class="num">Lost</th><th class="num" title="Net points">Net</th></tr>
+      </thead>
+      <tbody>
+        {% for r in b.rows %}
+        <tr>
+          <td class="pos">{{ r.pos }}</td>
+          <th scope="row" class="name">{{ r.name }}</th>
+          {% for c in r.cells %}<td class="vs{% if c.self %} self{% elif c.won %} w{% elif c.lost %} l{% endif %}">{{ c.text }}</td>{% endfor %}
+          <td class="num"><strong>{{ r.wins }}</strong></td><td class="num">{{ r.losses }}</td>
+          <td class="num">{% if r.net > 0 %}+{% endif %}{{ r.net }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="block-note">{{ b.played }} of {{ b.games }} games played{% if b.complete %} · block complete{% endif %}. Ties are split by {{ b.tiebreakText }}. Scores read across, from the row player's view.</p>
+</div>

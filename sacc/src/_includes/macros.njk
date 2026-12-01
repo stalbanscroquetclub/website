@@ -1,0 +1,7 @@
+{% macro seasonNav(seasons, current, base) %}
+<nav class="season-nav" aria-label="Other seasons">
+  <span>Other seasons:</span>
+  {% for s in seasons %}{% if s.data.year != current %}<a href="{{ base }}{{ s.data.year }}/">{{ s.data.year }}</a>{% endif %}{% endfor %}
+  <a href="/archive/">Older…</a>
+</nav>
+{% endmacro %}

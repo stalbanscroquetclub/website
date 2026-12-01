@@ -7,7 +7,6 @@ backend:
   branch: main
   base_url: https://sveltia-cms-auth.saccwebsite.workers.dev
 
-
 site_url: https://www.stalbanscroquet.co.uk
 display_url: https://www.stalbanscroquet.co.uk
 locale: en
@@ -68,7 +67,7 @@ collections:
   - name: seasons
     label: Seasons
     label_singular: Season
-    description: One per year. Add a new season at the start of each year – it becomes the current season automatically.
+    description: One per year. Add a new season at the start of each year – it becomes the current season automatically. Club tournament blocks and knockouts are entered here too.
     folder: src/seasons
     slug: "{{year}}"
     create: true
@@ -77,7 +76,92 @@ collections:
     fields:
       - { name: year, label: Year, widget: number, value_type: int }
       - { name: interclub, label: Inter-club competitions (intro for the Matches page), widget: markdown }
-      - { name: tournaments, label: Club tournaments (the Tournaments page), widget: markdown }
+      - { name: tournaments, label: Club tournaments – introduction, widget: markdown }
+      - name: competitions
+        label: Club competitions
+        label_singular: Competition
+        widget: list
+        required: false
+        summary: "{{name}}"
+        collapsed: true
+        fields:
+          - { name: name, label: Name, widget: string, hint: "e.g. Verulam Cup" }
+          - { name: format, label: Format, widget: string, required: false, hint: "e.g. 26-point handicap AC" }
+          - { name: holder, label: Holder (last year's winner), widget: string, required: false }
+          - { name: winner, label: Winner, widget: string, required: false, hint: "Usually leave blank – it's worked out from the results. Fill in only to override." }
+          - { name: description, label: Description, widget: markdown, required: false }
+          - name: blocks
+            label: All-play-all blocks
+            label_singular: Block
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{name}} block"
+            hint: Each block's table orders itself – most wins first, then the tie-breaks.
+            fields:
+              - { name: name, label: Block name, widget: string, required: false, hint: "e.g. Blue. Leave blank if there's only one block." }
+              - { name: colour, label: Colour, widget: select, required: false, options: [blue, red, black, yellow] }
+              - name: tiebreak
+                label: Tie-break order
+                widget: select
+                default: head-to-head
+                options:
+                  - { label: "Head-to-head, then net points", value: head-to-head }
+                  - { label: "Net points, then head-to-head", value: net }
+              - name: players
+                label: Players
+                widget: list
+                field: { name: player, label: Player, widget: string }
+              - name: results
+                label: Results
+                label_singular: Result
+                widget: list
+                required: false
+                summary: "{{winner}} beat {{loser}} {{score}}"
+                hint: "Names must match the players list exactly."
+                fields:
+                  - { name: winner, label: Winner, widget: string }
+                  - { name: loser, label: Loser, widget: string }
+                  - { name: score, label: Score, widget: string, hint: "From the winner's view: +12, +3T, or 2-1 for best-of-three games" }
+          - name: knockouts
+            label: Knockouts
+            label_singular: Knockout
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{name}}"
+            hint: "Add two knockouts (e.g. Top half and Bottom half) for a double-entry knockout – a final between the two winners is added automatically."
+            fields:
+              - { name: name, label: Name, widget: string, required: false, hint: "e.g. Top half, or Semi-finals and final" }
+              - name: first_round
+                label: First round draw (in order, top to bottom)
+                label_singular: Match
+                widget: list
+                summary: "{{a}} v {{b}}"
+                hint: "Leave the second player blank for a bye. You can enter e.g. 'Blue block winner' or 'Yellow block runner-up' – it fills in once that block is complete."
+                fields:
+                  - { name: a, label: Player, widget: string }
+                  - { name: b, label: Opponent (blank = bye), widget: string, required: false }
+              - name: results
+                label: Results
+                label_singular: Result
+                widget: list
+                required: false
+                summary: "{{winner}} beat {{loser}} {{score}}"
+                hint: "Add results in any order. Later rounds fill themselves in."
+                fields:
+                  - { name: winner, label: Winner, widget: string }
+                  - { name: loser, label: Loser, widget: string }
+                  - { name: score, label: Score, widget: string }
+          - name: final
+            label: Final of a double-entry knockout
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { name: winner, label: Winner, widget: string, required: false }
+              - { name: loser, label: Loser, widget: string, required: false }
+              - { name: score, label: Score, widget: string, required: false }
 
   # ---------------- Pages ----------------
   - name: pages
