@@ -1,0 +1,177 @@
+# Editor settings for Sveltia CMS (also understood by Decap CMS).
+# This decides which forms editors see and where their changes are saved.
+
+backend:
+  name: github
+  repo: OWNER/st-albans-croquet   # TODO: change to the club's GitHub repository
+  branch: main
+
+site_url: https://www.stalbanscroquet.co.uk
+display_url: https://www.stalbanscroquet.co.uk
+locale: en
+
+media_folder: src/images/uploads
+public_folder: /images/uploads
+
+collections:
+  # ---------------- News ----------------
+  - name: news
+    label: News
+    label_singular: News item
+    description: Club news. Each item gets its own page and appears on the home page.
+    folder: src/news
+    path: "{{year}}/{{slug}}"
+    create: true
+    sortable_fields: [date, title]
+    summary: "{{date | date('D MMM YYYY')}} – {{title}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, time_format: false, format: YYYY-MM-DD }
+      - name: summary
+        label: Summary (optional)
+        widget: text
+        required: false
+        hint: For long items only. If filled in, the news list shows this with a "Read more" link instead of the whole item.
+      - { name: body, label: Text, widget: markdown }
+
+  # ---------------- Matches ----------------
+  - name: matches
+    label: Match reports
+    label_singular: Match report
+    description: Inter-club matches. These appear on the season's Matches page and the home page.
+    folder: src/matches
+    path: "{{year}}/{{year}}-{{month}}-{{day}}-{{slug}}"
+    slug: "{{opponent}}"
+    create: true
+    sortable_fields: [date, opponent]
+    summary: "{{date | date('D MMM YYYY')}} – {{opponent}} ({{our_score}}–{{their_score}})"
+    fields:
+      - { name: date, label: Date, widget: datetime, time_format: false, format: YYYY-MM-DD }
+      - name: competition
+        label: Competition
+        widget: select
+        options: [Herts-Beds League, Longman Cup, Secretary's Shield, Chairman's Cup, Friendly]
+      - { name: opponent, label: Opponent, widget: string }
+      - { name: venue, label: Venue, widget: select, options: [Home, Away], default: Away }
+      - { name: our_score, label: St Albans score, widget: number, value_type: int }
+      - { name: their_score, label: Opponent score, widget: number, value_type: int }
+      - name: scores
+        label: Individual scores
+        widget: text
+        required: false
+        hint: "One game per line, St Albans player first, e.g. Heather Bennett (1) beat David Frost (4½) +10. Leave a blank line between the morning and afternoon games."
+      - { name: body, label: Match report, widget: markdown, required: false }
+
+  # ---------------- Seasons ----------------
+  - name: seasons
+    label: Seasons
+    label_singular: Season
+    description: One per year. Add a new season at the start of each year – it becomes the current season automatically.
+    folder: src/seasons
+    slug: "{{year}}"
+    create: true
+    identifier_field: year
+    summary: "{{year}} season"
+    fields:
+      - { name: year, label: Year, widget: number, value_type: int }
+      - { name: interclub, label: Inter-club competitions (intro for the Matches page), widget: markdown }
+      - { name: tournaments, label: Club tournaments (the Tournaments page), widget: markdown }
+
+  # ---------------- Pages ----------------
+  - name: pages
+    label: Pages
+    label_singular: Page
+    description: Other pages, such as Booking, Resources and Find us.
+    folder: src/pages
+    create: true
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: intro, label: Introduction (optional), widget: text, required: false }
+      - { name: body, label: Text, widget: markdown }
+
+  # ---------------- Settings (single files) ----------------
+  - name: settings
+    label: Club information
+    files:
+      - name: calendar
+        label: Calendar and club sessions
+        file: src/_data/calendar.yaml
+        fields:
+          - { name: season, label: Season, widget: number, value_type: int }
+          - name: sessions
+            label: Weekly club sessions
+            widget: list
+            summary: "{{day}} {{time}} – {{session}}"
+            fields:
+              - { name: day, label: Day, widget: select, options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday] }
+              - { name: time, label: Time, widget: string }
+              - { name: session, label: Session, widget: string }
+          - name: events
+            label: Other dates
+            widget: list
+            summary: "{{date}} – {{title}}"
+            fields:
+              - { name: date, label: Date (leave blank if TBC), widget: datetime, time_format: false, format: YYYY-MM-DD, required: false }
+              - { name: title, label: What, widget: string }
+              - { name: link, label: Link (optional), widget: string, required: false }
+          - { name: watering_link, label: Watering schedule link, widget: string, required: false }
+
+      - name: contacts
+        label: Contacts
+        file: src/_data/contacts.yaml
+        fields:
+          - name: people
+            label: People
+            widget: list
+            summary: "{{role}} – {{name}}"
+            fields:
+              - { name: role, label: Role, widget: string }
+              - { name: name, label: Name, widget: string }
+              - { name: phone, label: Phone, widget: string, required: false }
+              - { name: email, label: Email (write AT instead of @), widget: string, required: false }
+
+      - name: home
+        label: Home page text
+        file: src/_data/home.yaml
+        fields:
+          - { name: hero_title, label: Banner heading, widget: string }
+          - { name: hero_text, label: Banner text, widget: text }
+          - { name: welcome, label: Welcome section, widget: markdown }
+          - { name: about, label: About croquet section, widget: markdown }
+          - { name: join, label: Join us box, widget: markdown }
+
+      - name: gallery
+        label: Home page photos
+        file: src/_data/gallery.yaml
+        fields:
+          - name: hero
+            label: Banner photo
+            widget: object
+            fields:
+              - { name: src, label: Photo, widget: image }
+              - { name: alt, label: Description (for screen readers), widget: string }
+          - name: photos
+            label: Photo strip
+            widget: list
+            fields:
+              - { name: src, label: Photo, widget: image }
+              - { name: alt, label: Description (for screen readers), widget: string }
+
+      - name: site
+        label: Site settings and menu
+        file: src/_data/site.yaml
+        fields:
+          - { name: name, label: Club name, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: notice, label: Home page notice (leave blank to hide), widget: text, required: false }
+          - { name: url, label: Website address, widget: string }
+          - { name: facebook, label: Facebook page, widget: string }
+          - { name: booking_url, label: Lawn booking system, widget: string }
+          - { name: croquet_england, label: Croquet England website, widget: string }
+          - name: nav
+            label: Menu
+            widget: list
+            summary: "{{title}} → {{url}}"
+            fields:
+              - { name: title, label: Label, widget: string }
+              - { name: url, label: Link, widget: string }

@@ -1,0 +1,11 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.seasons
+  size: 1
+  alias: s
+permalink: "/matches/{{ s.data.year }}/"
+eleventyComputed:
+  title: "Inter-club matches {{ s.data.year }}"
+---
+{% include "season-matches.njk" %}

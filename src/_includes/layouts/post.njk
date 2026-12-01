@@ -1,0 +1,10 @@
+---
+layout: layouts/base.njk
+---
+<article class="wrap narrow page">
+  <p class="eyebrow"><a href="/news/{{ page.date | year }}/">News {{ page.date | year }}</a> · <time datetime="{{ page.date | date('iso') }}">{{ page.date | date }}</time></p>
+  <h1>{{ title }}</h1>
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</article>

@@ -1,0 +1,11 @@
+# Committee and club contacts. Phone and email are optional.
+# Emails are written with "AT" instead of "@" to reduce spam, as on the old site.
+people:
+  - { role: Chairman, name: Stephen Mills, phone: 07710 391097, email: stephen AT smills.co.uk }
+  - { role: Secretary & Handicapper, name: Heather Bennett, phone: 01727 822252, email: heather.bennett130 AT btinternet.com }
+  - { role: Treasurer, name: Derek Lambert }
+  - { role: Match Secretary, name: Brian Johns }
+  - { role: Social, name: Vicki Brown }
+  - { role: Development Officer, name: Roger Bowman }
+  - { role: Club Tournaments, name: Keith Eaton }
+  - { role: Website, name: Jon Palin, email: saccwebsite AT gmail.com }

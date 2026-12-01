@@ -1,0 +1,11 @@
+# Photos shown on the home page. Add a caption ("alt") describing each one.
+# NOTE: these currently point at the old Wix site; download them into
+# src/images/uploads before the Wix site is switched off.
+hero:
+  src: https://static.wixstatic.com/media/6abcf3_b42a4f3f5dec430da6baf579ece7b5c0~mv2.jpg
+  alt: Croquet on the lawn in Clarence Park
+photos:
+  - { src: "https://static.wixstatic.com/media/6abcf3_5f8d29c4eac244dbba1d7a8daf62af78~mv2.jpg", alt: Club members playing croquet }
+  - { src: "https://static.wixstatic.com/media/6abcf3_b1cf73d51e92482f85053f4a41b0ef5b~mv2.jpg", alt: Club members playing croquet }
+  - { src: "https://static.wixstatic.com/media/6abcf3_2617a3c7f48f489faf7b6cdd705c9376~mv2.jpg", alt: Club members playing croquet }
+  - { src: "https://static.wixstatic.com/media/6abcf3_5da37677518c447cb7e158c5ba3e40dc~mv2.jpg", alt: Club members playing croquet }

@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+title: Archive
+permalink: /archive/
+---
+<div class="wrap narrow page">
+  <h1>Archive</h1>
+  <p class="lede">News, match reports and tournament results from previous seasons.</p>
+  <table class="archive">
+    <thead><tr><th>Season</th><th>News</th><th>Inter-club matches</th><th>Club tournaments</th></tr></thead>
+    <tbody>
+    {% for s in collections.seasons %}
+      {% set y = s.data.year %}
+      <tr><th scope="row">{{ y }}</th>
+        <td><a href="/news/{{ y }}/">News</a></td>
+        <td><a href="/matches/{{ y }}/">Matches</a></td>
+        <td><a href="/tournaments/{{ y }}/">Tournaments</a></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted">Seasons 2017–2024 are still to be moved across from the old site.</p>
+  <p><a href="/honours/">Inter-club honours</a> · <a href="/club-winners/">Club tournament winners</a></p>
+</div>
