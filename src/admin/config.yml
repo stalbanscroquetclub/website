@@ -3,8 +3,10 @@
 
 backend:
   name: github
-  repo: stalbanscroquetclub/website   
+  repo: stalbanscroquetclub/website
   branch: main
+  base_url: https://sveltia-cms-auth.saccwebsite.workers.dev
+
 
 site_url: https://www.stalbanscroquet.co.uk
 display_url: https://www.stalbanscroquet.co.uk
