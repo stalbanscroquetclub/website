@@ -3,7 +3,7 @@
 
 backend:
   name: github
-  repo: OWNER/st-albans-croquet   # TODO: change to the club's GitHub repository
+  repo: stalbanscroquetclub/website   
   branch: main
 
 site_url: https://www.stalbanscroquet.co.uk
