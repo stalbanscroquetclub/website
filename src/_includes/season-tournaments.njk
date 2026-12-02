@@ -33,8 +33,8 @@
         <p><strong>{{ v.final.a }}</strong> won both halves, so no final was needed.</p>
       {% else %}
       <div class="m m-final">
-        <div class="slot{% if v.final.winner == 'a' %} won{% endif %}{% if not v.final.a %} tbd{% endif %}">{{ v.final.a or "Top half winner" }}{% if v.final.winner == 'a' %} <span class="sc">{{ v.final.score }}</span>{% endif %}</div>
-        <div class="slot{% if v.final.winner == 'b' %} won{% endif %}{% if not v.final.b %} tbd{% endif %}">{{ v.final.b or "Bottom half winner" }}{% if v.final.winner == 'b' %} <span class="sc">{{ v.final.score }}</span>{% endif %}</div>
+        <div class="slot{% if v.final.winner == 'a' %} won{% endif %}{% if not v.final.a %} tbd{% endif %}">{{ v.final.a or "Top half winner" }}{% if v.final.winner == 'a' %} <span class="sc" title="{{ v.final.score }}">{{ v.final.scoreShort }}</span>{% endif %}</div>
+        <div class="slot{% if v.final.winner == 'b' %} won{% endif %}{% if not v.final.b %} tbd{% endif %}">{{ v.final.b or "Bottom half winner" }}{% if v.final.winner == 'b' %} <span class="sc" title="{{ v.final.score }}">{{ v.final.scoreShort }}</span>{% endif %}</div>
       </div>
       {% endif %}
     </div>

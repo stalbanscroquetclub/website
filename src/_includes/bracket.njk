@@ -13,7 +13,7 @@
           <div class="m" style="grid-column: {{ rd.col }}; grid-row: {{ m.row }} / span {{ m.span }};">
             {% for side in ['a', 'b'] %}{% set p = m[side] %}
             <div class="slot{% if m.winner == side %} won{% elif m.winner %} lost{% endif %}{% if p.placeholder or p.tbd %} tbd{% endif %}">
-              {{ p.name if p.name else "" }}{% if m.winner == side %} <span class="sc">{{ m.score }}</span>{% endif %}
+              {{ p.name if p.name else "" }}{% if m.winner == side %} <span class="sc" title="{{ m.score }}">{{ m.scoreShort }}</span>{% endif %}
             </div>
             {% endfor %}
           </div>

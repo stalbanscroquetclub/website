@@ -197,3 +197,7 @@ ul.plain { list-style: none; padding: 0; }
 .conn.bottom-only::before { top: 50%; border-top: none; border-radius: 0 0 4px 0; }
 .final-box { margin-top: 1rem; }
 .final-box .m { width: 220px; }
+
+/* Photos in news items and reports: sit side by side in a row */
+.prose p:has(> img:only-child) { display: inline-block; margin: 0 .5rem .5rem 0; vertical-align: top; }
+.prose p > img:only-child { max-height: 260px; width: auto; border-radius: 6px; }

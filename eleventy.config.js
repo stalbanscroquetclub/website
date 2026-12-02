@@ -17,6 +17,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/images");
   eleventyConfig.addPassthroughCopy("src/admin");
+  eleventyConfig.addPassthroughCopy("src/files");
   eleventyConfig.addPassthroughCopy("src/_redirects");
 
   // ---------- Filters ----------
@@ -84,6 +85,8 @@ export default function (eleventyConfig) {
 
   // Block tables and knockout brackets for a club competition
   eleventyConfig.addFilter("competition", (comp) => computeCompetition(comp));
+
+  eleventyConfig.addFilter("newsYears", (groups) => (groups || []).map((g) => g.year));
 
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("where", (arr, key, val) => (arr || []).filter((x) => x.data[key] == val));

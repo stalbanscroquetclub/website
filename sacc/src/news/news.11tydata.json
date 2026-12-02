@@ -1,4 +1,0 @@
-{
-  "layout": "layouts/post.njk",
-  "permalink": "/news/{{ page.date | year }}/{{ page.fileSlug }}/"
-}

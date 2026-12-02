@@ -1,0 +1,5 @@
+---
+title: "National Croquet Week in aid of the British Heart Foundation"
+date: 2021-06-01
+---
+The Croquet Association has teamed up with the British Heart Foundation as part of National Croquet Week.  Clubs up and down the country will be holding events to raise funds for the BHF in the week which runs from 24th July to 1st August ( see [here](https://www.croquet.org.uk/?p=ca/ncd) ).  St Albans will be holding two 'turn up and play' sessions on [Thursday 29th July at 6:30-8pm](https://www.facebook.com/events/2979888185600589/) and [Saturday 31st July 10am-noon](https://www.facebook.com/events/623479175206299/).  If you want to try out croquet or just find out more just turn up during those times at the lawn on Clarence Park - it would be great if you could make a donation to the BHF at the same time.  We'll also be providing cake, and if you're on facebook you can let us know you're coming by clicking on the dates above and clicking on 'going'. If you have any questions then contact us via facebook DM or via the details on the contact page.  Club members it would be great if you could come along to help on either of the sessions.

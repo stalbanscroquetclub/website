@@ -12,4 +12,8 @@ If you need to change slots, please use the "StA Croquet Watering" WhatsApp grou
 
 Any problems or questions, contact [Stephen](/contacts/).
 
-*The 2026 slot table and the rain gauge link are still to be moved from the old site.*
+The [rain gauge](https://check-for-flooding.service.gov.uk/rainfall-station/276651TP) shows whether it has rained recently.
+
+## 2026 schedule
+
+![2026 watering schedule](/images/archive/6abcf3_53b35097d43c4f5ebbd6b72d0499763f.jpg)
