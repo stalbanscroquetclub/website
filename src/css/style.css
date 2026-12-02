@@ -201,3 +201,16 @@ ul.plain { list-style: none; padding: 0; }
 /* Photos in news items and reports: sit side by side in a row */
 .prose p:has(> img:only-child) { display: inline-block; margin: 0 .5rem .5rem 0; vertical-align: top; }
 .prose p > img:only-child { max-height: 260px; width: auto; border-radius: 6px; }
+
+/* ---------- Club tournament winners ---------- */
+.winners { width: auto; min-width: 100%; background: #fff; border: 1px solid var(--line); font-size: .92rem; }
+.winners th, .winners td { text-align: center; padding: .45rem .6rem; }
+.winners thead tr:last-child th { background: var(--lawn); color: #fff; font-weight: 600; vertical-align: bottom; white-space: nowrap; }
+.winners .fmt { display: block; font-weight: 400; font-size: .78rem; opacity: .85; }
+.winners tbody th { font-weight: 700; }
+.winners tbody th a { color: var(--lawn); }
+.winners tbody tr:nth-child(even) { background: var(--lawn-tint); }
+.winners td { white-space: nowrap; }
+.win-count { font-size: .75em; color: var(--muted); }
+.winners tr.trophies th { background: #fff; padding: .4rem .3rem 0; border-bottom: none; }
+.winners tr.trophies img { width: 84px; height: 110px; object-fit: cover; margin: 0 auto; border-radius: 8px; }

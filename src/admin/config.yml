@@ -245,6 +245,34 @@ collections:
               - { name: src, label: Photo, widget: image }
               - { name: alt, label: Description (for screen readers), widget: string }
 
+      - name: club_winners
+        label: Club tournament winners
+        file: src/_data/club_winners.yaml
+        fields:
+          - { name: trophy_photo, label: Trophy photo, widget: image, required: false, hint: "One photo of all the trophies; each column shows part of it" }
+          - name: competitions
+            label: Columns (competitions)
+            widget: list
+            summary: "{{name}} – {{format}}"
+            fields:
+              - { name: key, label: Short code (don't change once used), widget: string }
+              - { name: name, label: Trophy name, widget: string }
+              - { name: format, label: Format, widget: string }
+              - { name: position, label: Trophy position in photo (0% left – 100% right), widget: string, required: false }
+          - name: years
+            label: Winners by year (newest first)
+            widget: list
+            summary: "{{year}}"
+            hint: "Repeat-win numbers like (3) are added automatically – just type the name."
+            fields:
+              - { name: year, label: Year, widget: number, value_type: int }
+              - { name: kitson_advanced, label: Kitson Cup (AC level advanced), widget: string, required: false }
+              - { name: verulam, label: Verulam Cup (AC 26-pt handicap), widget: string, required: false }
+              - { name: kitson_18, label: Kitson Cup (AC 18-pt handicap), widget: string, required: false }
+              - { name: mahoney, label: Mahoney Shield (AC 14-pt handicap), widget: string, required: false }
+              - { name: gc, label: Golf Croquet, widget: string, required: false }
+              - { name: one_ball, label: One-ball, widget: string, required: false }
+
       - name: site
         label: Site settings and menu
         file: src/_data/site.yaml

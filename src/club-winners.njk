@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+title: Club tournament winners
+permalink: /club-winners/
+---
+{%- set table = club_winners | winnersTable -%}
+{%- set seasonYears = collections.seasons | seasonYears -%}
+<div class="wrap page">
+  <div class="narrow-col">
+    <h1>Club tournament winners</h1>
+    <p class="lede">Winners of St Albans' internal competitions. Click a year for that season's results.</p>
+  </div>
+  <div class="table-wrap">
+    <table class="winners">
+      <thead>
+        <tr class="trophies">
+          <th></th>
+          {% for c in table.competitions %}
+          <th>{% if c.position and club_winners.trophy_photo %}<img src="{{ club_winners.trophy_photo }}" alt="{{ c.name }} trophy" style="object-position: {{ c.position }} center;" loading="lazy">{% endif %}</th>
+          {% endfor %}
+        </tr>
+        <tr>
+          <th scope="col">Year</th>
+          {% for c in table.competitions %}<th scope="col">{{ c.name }}<span class="fmt">{{ c.format }}</span></th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in table.rows %}
+        <tr>
+          <th scope="row">{% if row.year in seasonYears %}<a href="/tournaments/{{ row.year }}/">{{ row.year }}</a>{% else %}{{ row.year }}{% endif %}</th>
+          {% for cell in row.cells %}
+          <td>{% if cell.note %}<span class="muted">{{ cell.note }}</span>{% elif cell.name %}{{ cell.name }}{% if cell.count > 1 %} <span class="win-count">({{ cell.count }})</span>{% endif %}{% endif %}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="narrow-col"><a href="/honours/">← Inter-club honours</a></p>
+</div>

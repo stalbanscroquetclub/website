@@ -88,6 +88,27 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("newsYears", (groups) => (groups || []).map((g) => g.year));
 
+  // Club winners table: works out each person's running number of wins per competition
+  eleventyConfig.addFilter("seasonYears", (seasons) => (seasons || []).map((s) => s.data.year));
+
+  eleventyConfig.addFilter("winnersTable", (data) => {
+    const comps = data.competitions || [];
+    const years = [...(data.years || [])].sort((a, b) => a.year - b.year);
+    const tally = {};
+    const rows = years.map((y) => ({
+      year: y.year,
+      cells: comps.map((c) => {
+        const v = String(y[c.key] ?? "").trim();
+        if (!v || v === "-" || v === "–") return {};
+        if (/played|cancel|not held|abandon/i.test(v)) return { note: v };
+        const k = c.key + "|" + v.toLowerCase();
+        tally[k] = (tally[k] || 0) + 1;
+        return { name: v, count: tally[k] };
+      }),
+    }));
+    return { competitions: comps, rows: rows.reverse() };
+  });
+
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("where", (arr, key, val) => (arr || []).filter((x) => x.data[key] == val));
 

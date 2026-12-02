@@ -1,0 +1,30 @@
+# Winners of the club's internal competitions, shown on the Club tournament winners page.
+# Add a new line at the top each year. Leave a competition out (or blank) if it wasn't won or not played.
+# The "(2)", "(3)" after repeat winners are worked out automatically – don't type them.
+
+# One photo of all the trophies. Each column shows part of it: "position" is how far across
+# the photo that trophy is (0% = left edge, 100% = right edge).
+trophy_photo: /images/archive/6abcf3_b10cc59628ac433fb1591b6e22a2b5bd.jpg
+
+competitions:
+  - { key: kitson_advanced, name: Kitson Cup, format: AC level advanced, position: 70% }
+  - { key: verulam, name: Verulam Cup, format: AC 26-pt handicap, position: 100% }
+  - { key: kitson_18, name: Kitson Cup, format: AC 18-pt handicap, position: 70% }
+  - { key: mahoney, name: Mahoney Shield, format: AC 14-pt handicap, position: 31% }
+  - { key: gc, name: Golf Croquet, format: GC, position: 0% }
+  - { key: one_ball, name: One-ball, format: "" }
+
+years:
+  - { year: 2026 }
+  - { year: 2025, kitson_advanced: Jon Palin, verulam: Stuart Stafford, mahoney: David Levy, gc: Roger White }
+  - { year: 2024, verulam: David Levy, kitson_18: Stephen Mills, mahoney: Mike Hann, gc: Stephen Mills }
+  - { year: 2023, verulam: Mike Hann, kitson_18: Stephen Mills, mahoney: David Levy, gc: Stuart Stafford }
+  - { year: 2022, verulam: Chris Frost, kitson_18: Andrew Apps, mahoney: Stuart Stafford, gc: Stuart Stafford }
+  - { year: 2021, verulam: Stuart Stafford, kitson_18: Stephen Mills, mahoney: Stuart Stafford, gc: "First played 2022" }
+  - { year: 2020, verulam: Stuart Stafford, kitson_18: Stephen Mills, mahoney: Stuart Stafford }
+  - { year: 2019, verulam: Chris Frost, kitson_18: Stephen Mills, mahoney: Stuart Stafford }
+  - { year: 2018, verulam: Heather Bennett, kitson_18: Stephen Mills, mahoney: Julian Godfrey }
+  - { year: 2017, verulam: Chris Frost, kitson_18: Heather Bennett, mahoney: Geoff Morrison }
+  - { year: 2016, verulam: Heather Bennett, kitson_18: Roger Bowman, mahoney: Jon Palin }
+  - { year: 2015, verulam: Chris Frost, kitson_18: Heather Bennett, mahoney: Jon Palin }
+  - { year: 2014, kitson_18: Heather Bennett }
