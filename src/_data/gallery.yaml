@@ -1,7 +1,9 @@
 # Photos shown on the home page. Add a caption ("alt") describing each one.
 # The photo strip can be scrolled sideways; add or remove photos freely.
 hero:
-  src: /images/archive/6abcf3_b42a4f3f5dec430da6baf579ece7b5c0.jpg
+  src: /images/uploads/banner3.jpg
+#  src: /images/archive/6abcf3_b42a4f3f5dec430da6baf579ece7b5c0.jpg
+
   alt: Croquet on the lawn in Clarence Park
 photos:
   - { src: "/images/archive/6abcf3_5f8d29c4eac244dbba1d7a8daf62af78.jpg", alt: Club croquet at Clarence Park }
