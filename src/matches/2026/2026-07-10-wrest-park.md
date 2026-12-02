@@ -21,3 +21,5 @@ In the morning doubles, Heather & Roger's opponents caught up as time was called
 The afternoon didn't work out so well for St Albans! Heather & Stephen lost as their opponents managed to make decent breaks on the fast lawns (we'll claim that home advantage made the difference!). David's game again went to time, with his opponent using his GC skills to hit in and run hoops more regularly and hence build up a significant lead. Roger's singles game was similar to his doubles game: his opponent caught up as time was called, but laid up well. Roger missed his attempt to hit in with the go after time, and his opponent ran the hoop to win on the golden hoop.
 
 Wrest Park's clean sweep of the singles meant we lost 5-1.
+
+![Photo](/images/archive/2dd9e5_0a72e4b57f5343bb8b99e505512e21b7.jpg)

@@ -24,3 +24,7 @@ With Northampton now down to two players, only Mike and Brian played the afterno
 Brian's match was a cagey affair, with neither player risking their bisques in the early exchanges, which resulted in a handful of hoops each. Then Brian's opponent used her bisques to build a good 4-ball break and take a lead of several hoops. Brian eventually managed to put a couple of breaks together, taking red and yellow to 3-back; blocking his opponent's attempts to get another break going, Brian ran out a 16-11 winner when time was called.
 
 The 3-1 win means we're top of the league after 3 of the 5 rounds!
+
+![Photo](/images/archive/6abcf3_20bdb3afb3134bce87673ad240d32c81.jpg)
+
+![Photo](/images/archive/6abcf3_d260da694d574c27847d8bd02c9585f0.jpg)

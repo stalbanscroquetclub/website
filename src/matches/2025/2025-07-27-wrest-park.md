@@ -21,3 +21,13 @@ In the morning doubles Roger B & Roger W built up an early lead, eventually reac
 In the afternoon singles, Roger B used all 3 of his bisques to get going against Tim Nurse, and continued the break to rover. Tim soon made a long break to hoop 10. There was then a steady period when Roger made good progress, getting to the peg with his second ball while Tim's first ball also reached that point. This left Tim with his second ball needing to make all the hoops to win. He made a superb effort, but fell short by 2 hoops.
 
 In the afternoon doubles Heather and Roger W played John Bevington and Peter Rothwell. Playing alternate shots, the St Albans team used 5 of their 9 bisques to get their first ball round to rover. The opposition failed to make hoop 1, and our team took the second ball round to penult with 2 bisques remaining. Peter then did an impeccable break of 11 hoops to get to rover. After a few unsuccessful attempts to use the last 2 bisques to run penult and then do a rover peel, Heather and Roger were left on rover and peg, giving John Bevington the opportunity of making his 12 hoops and pegging out in the final turn before time was called. He reached 2-back before breaking down, and Heather missed the final-turn shot to attempt to run rover and finish.
+
+![Photo](/images/archive/6abcf3_eddac4f326f44ff68065e3790ea6d924.jpg)
+
+![Photo](/images/archive/6abcf3_8c92e447515f4155bc74fbacaef3d059.jpg)
+
+![Photo](/images/archive/6abcf3_8d54ce0537ba4e49a477ffd9cfb95f1a.jpg)
+
+![Photo](/images/archive/6abcf3_cf0c8320ad24409184de9f0bb5558670.jpg)
+
+![Photo](/images/archive/6abcf3_a8e1396ce6344a23b1970427ead169f4.jpg)

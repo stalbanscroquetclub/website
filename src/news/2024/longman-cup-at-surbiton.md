@@ -3,6 +3,8 @@ title: "Longman Cup: we beat Surbiton 4-3"
 date: 2024-06-15
 summary: "An exciting first round match where the team of Roger, Brian, Mike, & Derek travelled to Surbiton's excellent lawns and came out winners when Brian won the final match of the day with a golden"
 ---
+![Photo](/images/archive/6abcf3_8ebbc18736ed43e3964e67189a856921.jpg)
+
 ![Photo](/images/archive/6abcf3_f2155a3dd4154e9fb5cfe337cd745a78.jpg)
 
 **6th June 2024 - Longman Cup First Round at Surbiton - Won 4-3**

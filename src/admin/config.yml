@@ -163,6 +163,8 @@ collections:
               - { name: loser, label: Loser, widget: string, required: false }
               - { name: score, label: Score, widget: string, required: false }
 
+      - { name: notes, label: "Club tournaments – notes after the competitions (optional)", widget: markdown, required: false, hint: "e.g. guidance for players, or reports of one-day events" }
+
   # ---------------- Pages ----------------
   - name: pages
     label: Pages

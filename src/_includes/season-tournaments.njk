@@ -42,6 +42,10 @@
   </section>
   {% endfor %}
 
+  {% if s.data.notes %}
+  <section class="comp"><div class="narrow-col prose">{{ s.data.notes | md | safe }}</div></section>
+  {% endif %}
+
   <div class="narrow-col">
     <p><a href="/club-winners/">Past winners of the club tournaments</a></p>
     {{ seasonNav(collections.seasons, yr, "/tournaments/") }}

@@ -2,6 +2,9 @@
 title: "Alternate shot doubles"
 date: 2024-05-25
 ---
+![Photo](/images/archive/6abcf3_738aae19f29a4efba3d8f9c720e1b5c0.jpg)
+![Photo](/images/archive/6abcf3_4456a4d8423542efaf7b8273eb77b4d7.jpg)
+
 ![Photo](/images/archive/6abcf3_06f00509d95e43569ca90a497c8ed204.jpg)
 
 ![Photo](/images/archive/6abcf3_1d33819c46f34a269796008a1e54b81b.jpg)
